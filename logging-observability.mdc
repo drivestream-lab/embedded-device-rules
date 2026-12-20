@@ -1,0 +1,22 @@
+---
+description: Logging through the OS port; never log secrets.
+alwaysApply: true
+---
+
+# Logging and observability
+
+Core logs through the OS port. Ports write to the platform log.
+
+## Hard rules
+
+1. Core does not call platform log APIs directly.
+2. Never log secrets (keys, certificates, tokens, join material).
+3. Prefer discrete fields (error code, counter name, port) over free-text
+   only.
+4. Every failure mode has a log line (**`diagnostics.mdc`**).
+
+## Related rules
+
+- **Credentials:** `credential-reference.mdc`
+- **Diagnostics:** `diagnostics.mdc`
+- **Ports:** `port-interfaces.mdc`

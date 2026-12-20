@@ -1,0 +1,42 @@
+---
+description: Runtime owns threads; one owner; ISR, atomics, locks, and watchdog liveness.
+alwaysApply: true
+---
+
+# Runtime and threads
+
+The library runtime creates the worker threads. An engine supplies the
+function a thread runs. Firmware `main` does not start engine threads itself.
+
+**Sources:** JPL rules 6–9; BARR-C:2018; CERT C CON35-C; architecture
+platform-services watchdog.
+
+## Hard rules
+
+1. Only the runtime creates library threads.
+2. Each external resource and each data structure has exactly one owning
+   engine. Others request changes through that owner's queue.
+3. A pooled block has one owner at a time. Putting it in a queue hands it
+   over.
+4. Every blocking wait has a timeout so every thread can end on request.
+5. Thread priorities and stack sizes are build-time settings agreed with
+   the platform owner.
+6. An ISR stays short: no blocking, no allocation, no unbounded work.
+   Heavy work is queued to the owning thread.
+7. Data shared with an ISR or another thread uses a C11 atomic, a port
+   lock, or a queue hand-off. `volatile` alone is not synchronization.
+8. Do not use task delays to synchronize threads. Use queues, events, or
+   locks from the OS port.
+9. Locks, when used, have a documented order. Do not hold a lock across a
+   blocking port call.
+10. Each library thread reports liveness to the platform watchdog port.
+
+Exact thread names and counts are consumer ADR / SDD, not constitution.
+The chassis day-one runtime may start one host worker to prove the seam.
+
+## Related rules
+
+- **Queues:** `bounded-queues.mdc`
+- **Lifecycle:** `process-lifecycle.mdc`
+- **Ports:** `port-interfaces.mdc`
+- **Memory:** `static-memory.mdc`

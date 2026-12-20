@@ -1,0 +1,38 @@
+---
+description: Core vs ports vs profile vs OEM layout for static C device libraries.
+alwaysApply: true
+---
+
+# Architecture and package layout
+
+Prefer a **shared core** plus **build-time seams**:
+
+```text
+src/core/           # engines and internal model — OS-free
+src/ports/<os>/     # one OS port selected at build time
+src/profiles/       # one cloud profile selected at build time
+src/app/            # firmware main and OEM binding — outside the core
+include/            # public library, extension, and port contracts
+```
+
+Exact directory names are consumer foundation + ADR. Constitution rule:
+**behaviour lives in core**; OS, storage, bus, and cloud wire implement ports
+and profiles only.
+
+## Hard rules
+
+1. Dependencies point one way: app and OEM code depend on the library; the
+   core never includes customer headers.
+2. Core sources include only the library's own headers and the C standard
+   headers allowed by **`c-language.mdc`**.
+3. Calls go down the layers. Sideways or upward work goes through a queue or
+   a callback registered at init.
+4. Product module maps and cloud schema catalogs are **not** constitution —
+   consumer `docs/specification/`.
+
+## Related rules
+
+- **Ports:** `port-interfaces.mdc`
+- **Selection:** `build-selection.mdc`
+- **IP:** `ip-boundary.mdc`
+- **ADR:** `embedded-device-adr.mdc`

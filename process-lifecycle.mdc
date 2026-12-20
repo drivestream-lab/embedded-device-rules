@@ -1,0 +1,28 @@
+---
+description: Library lifecycle — caller-owned context, init, start, bounded stop.
+alwaysApply: true
+---
+
+# Process lifecycle
+
+This craft is a **static library**. Firmware `main` owns the process. The
+caller owns the library context. The library exposes init, start, and a
+bounded stop.
+
+## Hard rules
+
+1. `init` validates the context and settings, creates pools, and restores
+   persisted state. It does not start worker threads.
+2. `start` starts worker threads and returns once acquisition is live.
+3. `stop` requests workers to end, drains queues, persists unsent data,
+   closes the session, and returns within the caller budget.
+4. Stop is safe if the link is down. Stop times out rather than hanging.
+5. A kill without stop still boots onto a consistent store
+   (**`persistence.mdc`**).
+
+## Related rules
+
+- **Threads:** `runtime-threads.mdc`
+- **Memory:** `static-memory.mdc`
+- **Persistence:** `persistence.mdc`
+- **Fail fast:** `fail-fast.mdc`

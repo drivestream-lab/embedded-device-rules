@@ -1,0 +1,23 @@
+---
+description: Customer extension callbacks registered before start; non-blocking.
+alwaysApply: true
+---
+
+# Extension API
+
+Customer business logic runs in customer threads. The library calls back
+only for registered custom functions, fetch functions, and command handlers.
+
+## Hard rules
+
+1. Registration completes before start.
+2. Callbacks return without blocking and without allocation.
+3. Named-signal ingestion is non-blocking. Unknown names are counted.
+4. Customer code does not run on a library worker thread except for those
+   registered callbacks, which stay within their time budget.
+
+## Related rules
+
+- **Lifecycle:** `process-lifecycle.mdc`
+- **Memory:** `static-memory.mdc`
+- **IP:** `ip-boundary.mdc`

@@ -1,0 +1,30 @@
+---
+description: Offline ring — oldest first, delete after ack, critical reserved share.
+alwaysApply: true
+---
+
+# Store and forward
+
+Data that cannot be sent is kept in a bounded flash ring and sent after the
+link returns, oldest first.
+
+## Hard rules
+
+1. Collection continues while the link is down.
+2. Payloads are compressed once before send or store when compression is
+   selected. Stored bytes are the bytes that will be published.
+3. Replay is oldest first. Live data still flows while replay runs.
+4. A stored payload is deleted only after broker acknowledgement.
+5. When the bulk quota is full, the oldest bulk payload is overwritten and
+   counted. Critical messages keep a reserved share.
+6. Retention quotas are build-time settings sized from the offline period
+   and data rate.
+
+Whether a given message class is persisted is consumer spec. The craft rule
+is the bounded ring and the ack-delete contract.
+
+## Related rules
+
+- **Persistence:** `persistence.mdc`
+- **Queues:** `bounded-queues.mdc`
+- **Settings:** `settings.mdc`

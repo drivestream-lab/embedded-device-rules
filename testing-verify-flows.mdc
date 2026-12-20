@@ -1,0 +1,33 @@
+---
+description: Testing tiers — unit, verify, device; host ASan/UBSan; CI runs the day-one gate.
+alwaysApply: true
+---
+
+# Testing methodology
+
+Tier model mirrors sibling packs' `testing-verify-flows.mdc`:
+
+| Tier | Purpose | CI? |
+|------|---------|-----|
+| **Unit** | Host unit tests against core + host ports | Yes |
+| **Verify** | Host integration, replay, and fault injection | Yes when feasible |
+| **Device** | Real MCU / board behaviour | Documented; **not** default CI |
+
+## Hard rules
+
+1. Day-one CI runs `make check && make test` (unit tier).
+2. When the host compiler supports them, unit tests also run under
+   **ASan** and **UBSan**. If sanitizers are unavailable, report that and
+   still run the unsanitized unit suite.
+3. Unit tests cover null context, rejected settings, double start, stop
+   budget, and a clock-port failure.
+4. A pass on one host only is not a multi-host claim.
+5. Laptop fault injection is directional: same failure mode, not the same
+   timing or flash part.
+6. Do not invent environment activation commands — use repo Makefile /
+   README.
+
+## Related rules
+
+- **Tooling:** `c-tooling.mdc`
+- **SDD:** `spec-driven-development.mdc`

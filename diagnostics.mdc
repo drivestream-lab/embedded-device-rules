@@ -1,0 +1,22 @@
+---
+description: Every failure mode has an error code, a counter, and a log line.
+alwaysApply: true
+---
+
+# Diagnostics and health
+
+Every refused or dropped outcome is observable.
+
+## Hard rules
+
+1. Each failure mode has a stable error code, a counter, and a log line.
+2. Counters increase once per event.
+3. A health snapshot is read from the caller-owned context. A NULL out
+   pointer is rejected with an error code.
+4. A health report can be sent when the product selects that path.
+5. Diagnostics never include secrets (**`credential-reference.mdc`**).
+
+## Related rules
+
+- **Queues:** `bounded-queues.mdc`
+- **Logging:** `logging-observability.mdc`

@@ -1,0 +1,25 @@
+---
+description: Core never includes customer headers; customer code consumes the library.
+alwaysApply: true
+---
+
+# IP boundary
+
+Code written without knowledge of a specific customer is library background.
+Code written against a customer's own components is that customer's
+foreground and lives outside the core.
+
+## Hard rules
+
+1. The core never includes customer headers or customer-confidential
+   designs.
+2. Customer facades, native-layer bindings, and business logic live in the
+   customer tree and consume the library as a dependency.
+3. Anything shaped by a customer's documents lives in that customer's
+   layer, not in core.
+4. Product names do not enter this constitution.
+
+## Related rules
+
+- **Layout:** `architecture.mdc`
+- **Extension:** `extension-api.mdc`

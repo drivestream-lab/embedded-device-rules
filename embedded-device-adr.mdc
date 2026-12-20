@@ -1,0 +1,34 @@
+---
+description: Which embedded-device decisions require an ADR.
+alwaysApply: true
+---
+
+# ADR triggers (`embedded-device-adr`)
+
+Write an **Accepted ADR** in the consumer repo before (or with) implementation
+when any of the following hold:
+
+| Trigger | Examples |
+|---------|----------|
+| New OS port | A family beyond the foundation host / RTOS stubs |
+| New cloud profile | A wire contract the engines must not absorb |
+| RAM or flash budget line | Pool sizes, offline quota, TLS pool ownership |
+| Storage backend | Filesystem vs fixed flash ring |
+| MISRA posture | Wider than the constitution's MISRA C:2012 subset; checker; deviation log |
+| Credential provisioning path | Where the reference is minted and rotated |
+| Optional module selection | Which build-time modules ship in an image |
+| Lock order | A new lock hierarchy across engines or ports |
+| File-scope mutable state | A core exception to caller-owned context |
+| Wider C deviation | A JPL / Zephyr subset rule the consumer cannot meet |
+
+## Template
+
+Use the consumer ADR template (title, status, context, decision, consequences).
+Do not put product schema catalogs into this rules package.
+
+## Related rules
+
+- **SDD:** `spec-driven-development.mdc`
+- **Tooling:** `c-tooling.mdc`
+- **Selection:** `build-selection.mdc`
+- **Threads:** `runtime-threads.mdc`

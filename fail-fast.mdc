@@ -1,0 +1,26 @@
+---
+description: Prefer fail-fast over defensive coding; no silent recovery without approval.
+alwaysApply: true
+---
+
+# Fail fast (no silent defensive coding by default)
+
+Aligns with sibling packs' `fail-fast.mdc` intent.
+
+## Prefer
+
+- Surface invalid config, broken invariants, and impossible state immediately
+  with typed errors. Do not paper over with defaults.
+- Handle retries only at explicit port boundaries with documented policy.
+
+## Avoid without approval
+
+- Swallowing errors or substituting silent defaults.
+- Defensive branches for values already validated at the boundary.
+
+Document approved exceptions in an ADR (**`embedded-device-adr.mdc`**).
+
+## Related rules
+
+- **Settings:** `settings.mdc`
+- **Logging:** `logging-observability.mdc`

@@ -1,0 +1,77 @@
+---
+description: Index of embedded-device C library guideline rules (modular MDC topics).
+alwaysApply: true
+---
+
+# Code guideline modules (index)
+
+These **`.mdc`** files govern **architectural patterns** for static C device
+libraries. Consumed via git submodule at **`.cursor/rules/`**.
+
+**Product-specific** requirements, ADRs, cloud catalogs, OEM facades, and RAM
+budgets belong in each consumer repo under **`docs/specification/`**.
+
+## Sourcing principle
+
+| Concern | Primary source | This pack's job |
+|---------|----------------|-----------------|
+| Seams, ports, profiles, P1–P11 | Consumer architecture / product spec | Encode the craft, not the product names |
+| Lab delivery | Sibling pack convention | SDD, test tiers, product-neutrality |
+| C reliability | JPL C 1–31, BARR-C:2018, Zephyr guidelines, CERT C | Checkable rules in our own wording |
+| MISRA C | Adopted **MISRA C:2012 subset** | Edition, checker, deviations in ADR. Do not paste licensed MISRA text |
+| Layout / braces / column width | `.clang-format` | Formatter owns style; MDC owns safety |
+
+## Process rules
+
+| File | Topic |
+|------|--------|
+| **`spec-driven-development.mdc`** | SDD truth hierarchy, as-built discipline, PR traceability |
+| **`testing-verify-flows.mdc`** | unit / verify / device tiers; host sanitizers; CI gate |
+| **`embedded-device-adr.mdc`** | ADR triggers, template |
+
+## Architecture and runtime
+
+| File | Topic |
+|------|--------|
+| **`architecture.mdc`** | Core vs ports vs profile vs OEM; one-way dependencies |
+| **`c-language.mdc`** | C17 subset: JPL / Zephyr / CERT craft |
+| **`c-tooling.mdc`** | clang-format, warnings, cppcheck, core isolation |
+| **`static-memory.mdc`** | Caller-owned context; named pools; no heap after init |
+| **`runtime-threads.mdc`** | Ownership, ISR, atomics, locks, watchdog |
+| **`bounded-queues.mdc`** | Bounded queues; drop and count; producers never block |
+| **`port-interfaces.mdc`** | Nine adapter points; build-time direct calls |
+| **`build-selection.mdc`** | One OS port, one cloud profile, one OEM binding |
+| **`process-lifecycle.mdc`** | Caller-owned context; init / start / bounded stop |
+| **`settings.mdc`** | Build-time limits; settings validated once at init |
+| **`persistence.mdc`** | Atomic files with integrity headers |
+| **`store-and-forward.mdc`** | Offline ring; oldest first; critical reserved share |
+| **`cloud-profile.mdc`** | Profile owns the wire; engines use the internal model |
+| **`credential-reference.mdc`** | Credential reference only; never key bytes |
+| **`inbound-validation.mdc`** | Size, schema, identity, integer length checks |
+| **`diagnostics.mdc`** | Counter, code, and log line per failure mode |
+| **`clocks.mdc`** | Monotonic intervals; trusted UTC; clock errors |
+| **`extension-api.mdc`** | Customer callbacks registered before start |
+| **`ip-boundary.mdc`** | Core never includes customer headers |
+| **`fail-fast.mdc`** | Fail fast; no silent recovery without approval |
+| **`logging-observability.mdc`** | Platform log via OS port; no secrets |
+
+## Per-repository product documentation
+
+| Path | Purpose |
+|------|---------|
+| **`docs/specification/product/`** | Requirements, capabilities |
+| **`docs/specification/adr/`** | Architecture decisions (ports, profiles, budgets) |
+| **`docs/specification/as-built/`** | What is live today |
+| **`tests/README.md`** | Verify commands |
+
+## Cross-project conventions
+
+- **Do not** add product features or tenant names to shared **`.mdc`** files.
+- **Do not** edit **`.cursor/rules/`** in consumer repos — PR upstream here.
+- Practice **filenames** follow sibling packs where the practice is shared.
+
+## Where to start
+
+1. **`architecture.mdc`** and **`c-language.mdc`** for layout and C subset.
+2. **`c-tooling.mdc`** before changing the Makefile gate.
+3. Consumer **`docs/specification/`** when the task changes behaviour.

@@ -1,0 +1,31 @@
+---
+description: Validate inbound documents and commands; bound copies; check length arithmetic.
+alwaysApply: true
+---
+
+# Inbound validation
+
+Everything received from the cloud is validated before use: size caps,
+schema, and configuration identity.
+
+**Sources:** CERT C ARR/STR/INT; Zephyr Dir 4.11 and 4.14.
+
+## Hard rules
+
+1. A document is staged, validated, then committed. A failed document is
+   deleted and counted. The previous configuration keeps running.
+2. Commands are re-checked on the device before dispatch.
+3. Oversized payloads are rejected and counted. They are not truncated
+   into live tables.
+4. Copies and parses use an explicit destination capacity. A copy that
+   would exceed that capacity is rejected.
+5. Lengths and offsets used in add or multiply are checked for overflow
+   before they size a buffer or index an array.
+6. Validation failure never stops acquisition.
+
+## Related rules
+
+- **Persistence:** `persistence.mdc`
+- **Profile:** `cloud-profile.mdc`
+- **Diagnostics:** `diagnostics.mdc`
+- **Language:** `c-language.mdc`

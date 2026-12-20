@@ -1,0 +1,25 @@
+---
+description: Monotonic clock for intervals; trusted UTC for schedules; clock ports return errors.
+alwaysApply: true
+---
+
+# Clocks
+
+A monotonic clock drives intervals. Trusted UTC drives schedules, timestamps,
+and persisted deadlines.
+
+## Hard rules
+
+1. Interval work uses the monotonic clock only.
+2. The monotonic clock port writes the timestamp through an out-parameter
+   and returns an error on failure. Callers do not treat a zero timestamp
+   as success.
+3. Scheduled work waits while UTC is invalid. Interval work continues.
+4. A UTC step does not move monotonic intervals.
+5. UTC validity comes from the platform-services port.
+
+## Related rules
+
+- **Ports:** `port-interfaces.mdc`
+- **Settings:** `settings.mdc`
+- **Fail fast:** `fail-fast.mdc`

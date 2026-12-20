@@ -1,0 +1,35 @@
+---
+description: Caller-owned context, named pools, no heap after init, MCU system heap disabled.
+alwaysApply: true
+---
+
+# Static memory
+
+All memory is reserved at build time from named pools. There is **no heap
+allocation after init returns**. Library state lives in a caller-owned
+context object.
+
+**Sources:** JPL rules 5 and 13; Zephyr Dir 4.12 and Rule 21.3; architecture P2.
+
+## Hard rules
+
+1. Core never calls `malloc`, `calloc`, `realloc`, `free`, or `strdup`.
+2. No variable-length arrays and no `alloca` (**`c-language.mdc`**).
+3. The caller owns the library context. Core, diag, and runtime state live
+   in that context. Core files do not declare file-scope mutable objects.
+4. Pools, tables, queues, and TX/RX buffers are sized by build-time settings
+   and live in the context or in another named pool declared once.
+5. Engines borrow from those pools; they do not create private heaps.
+6. A document or setting that exceeds a build-time limit is rejected and
+   counted.
+7. Host simulation uses the same static-pool rule as the MCU image.
+8. MCU ports disable the system heap (no RTOS heap, no unbounded libc
+   arena). Host TLS, when present, uses a fixed static pool sized by the
+   native layer.
+
+## Related rules
+
+- **Language:** `c-language.mdc`
+- **Settings:** `settings.mdc`
+- **Queues:** `bounded-queues.mdc`
+- **ADR:** `embedded-device-adr.mdc` when a pool budget changes

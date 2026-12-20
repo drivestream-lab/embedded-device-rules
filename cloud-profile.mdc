@@ -1,0 +1,25 @@
+---
+description: Cloud profile owns wire format; engines use the internal model only.
+alwaysApply: true
+---
+
+# Cloud profile
+
+The wire format, documents, and conventions of a cloud are a **profile**.
+Engines work on the library internal model and never see a cloud format.
+
+## Hard rules
+
+1. Exactly one profile is compiled into each image
+   (**`build-selection.mdc`**).
+2. Topic maps, document decode, and payload encode live in the profile.
+3. A new cloud is a new profile against the profile interface. Engines do
+   not change for that reason.
+4. Profile product names and topic catalogs are consumer ADR / spec, not
+   constitution.
+
+## Related rules
+
+- **Selection:** `build-selection.mdc`
+- **Validation:** `inbound-validation.mdc`
+- **ADR:** `embedded-device-adr.mdc`

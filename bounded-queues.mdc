@@ -1,0 +1,21 @@
+---
+description: Bounded queues — drop and count when full; producers never block.
+alwaysApply: true
+---
+
+# Bounded queues
+
+Every library queue has a build-time depth. A full queue drops the item and
+counts it. Producers never block.
+
+## Hard rules
+
+1. Queue depths are build-time settings.
+2. Put never blocks. A full queue returns a counted drop.
+3. Acquisition and collection continue when a downstream queue is full.
+4. Drop counters are part of diagnostics (**`diagnostics.mdc`**).
+
+## Related rules
+
+- **Memory:** `static-memory.mdc`
+- **Diagnostics:** `diagnostics.mdc`

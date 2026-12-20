@@ -1,0 +1,44 @@
+---
+description: Nine adapter points; build-time ports resolve to direct calls; ports return errors.
+alwaysApply: true
+---
+
+# Port interfaces
+
+The library meets the outside world through nine adapter points. Two face
+the application, six face the platform, and one faces the cloud:
+
+| Adapter | Role |
+|---------|------|
+| Agent API | init, start, stop, status, diagnostics |
+| Extension API | customer callbacks registered before start |
+| OS port | threads, queues, timers, clocks, locks, logging |
+| Storage port | file access, atomic rename, sync, free space |
+| Bus port | open with filters, read with timestamps, bus state |
+| Messaging and credentials port | session by credential reference, publish, subscribe, events |
+| Platform services port | trusted time, watchdog, power-down, identity, settings |
+| Codec and compression port | encode, streaming decode, compress |
+| Cloud profile interface | translate the internal model to one cloud contract |
+
+Selected ports resolve at **build time** to direct calls. There is no runtime
+vtable layer for ports.
+
+## Hard rules
+
+1. Core calls port functions declared in public port headers.
+2. Exactly one implementation of each required port is linked.
+3. Host ports may stub hardware; they still satisfy the port contracts for
+   day-one tests.
+4. A port function that can fail returns an error code. It does not invent
+   a silent default such as a zero timestamp.
+5. Adding a new OS family is a new port directory plus an ADR, not `#ifdef`
+   trees inside core.
+6. TLS, filesystem, sockets, logging, and the scheduler come from the
+   platform through ports. The core does not rebuild those services.
+
+## Related rules
+
+- **Layout:** `architecture.mdc`
+- **Selection:** `build-selection.mdc`
+- **Clocks:** `clocks.mdc`
+- **ADR:** `embedded-device-adr.mdc`

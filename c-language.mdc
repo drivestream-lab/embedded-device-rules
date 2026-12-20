@@ -1,0 +1,91 @@
+---
+description: C17 subset — JPL, BARR-C, Zephyr, and CERT craft in our wording.
+alwaysApply: true
+---
+
+# C language
+
+This craft is **C17**. The core is a portable library, not a POSIX program
+and not C++.
+
+**Sources:** JPL Institutional C rules 1, 3, 4, 11–16, 18–23, 25–31;
+BARR-C:2018; Zephyr coding guidelines (public summaries); CERT C.
+Wording here is ours. Do not paste licensed MISRA text.
+
+## Language and headers
+
+1. Compile core, ports, profiles, and app as C17 (`-std=c17`).
+2. Do not introduce C++ sources or C++ headers.
+3. Core files must not include OS, RTOS, or vendor headers, including
+   `<pthread.h>`, `<unistd.h>`, `<sys/socket.h>`, `<zephyr/...>`,
+   `<FreeRTOS.h>`, and TLS stack headers.
+4. Core may include `<stdint.h>`, `<stddef.h>`, `<stdbool.h>`,
+   `<limits.h>`, `<stdalign.h>`, and `<stdatomic.h>`. `<stdio.h>` file I/O
+   stays out of core.
+5. Do not rely on undefined or undocumented implementation-defined
+   behaviour.
+6. Do not use language extensions.
+7. Each public header has an include guard. Public declarations live in
+   headers. Internal cross-file functions live in a private header.
+8. `#include` directives come before code or declarations. Do not define
+   macros inside a function. Do not `#undef` or redefine macros. `#else`,
+   `#elif`, and `#endif` stay in the same file as the matching `#if`.
+9. Public symbols use the generated library prefix. Port symbols use the
+   same prefix plus the port name.
+
+## Types, data, and initialization
+
+10. Sizes, counters, flags, and lengths use fixed-width types (`uint8_t`,
+    `uint32_t`, `size_t`). Do not use bare `int` or `short` for those roles.
+11. Use `NULL` from `<stddef.h>`, not `0`, for pointer checks.
+12. Unsigned integer constants use a `u` or `U` suffix. Do not use octal
+    constants. Do not use a lowercase `l` suffix.
+13. A string literal is assigned only to `const char *` or copied into a
+    bounded buffer.
+14. Declare objects at the smallest possible scope. Objects and functions
+    with internal linkage use `static`. Data that must not change after
+    init uses `const`.
+15. Library state lives in a caller-owned context object. Core files do not
+    declare file-scope mutable objects.
+16. Initialize every object before it is read. Aggregate initializers use
+    braces.
+17. Do not use selective `=` assignments in an enum list.
+18. Function declarations use prototype form with named parameters.
+19. Do not use `<stdarg.h>`.
+20. Do not cast away `const` or `volatile`. Do not cast function pointers.
+
+## Control flow and expressions
+
+21. No direct or indirect recursion.
+22. No variable-length arrays and no `alloca`.
+23. No `goto`, `setjmp`, or `longjmp`.
+24. Every loop that is meant to terminate has a verifiable upper bound.
+25. The body of every `if`, `else`, `for`, `while`, and `switch` is a
+    compound statement.
+26. Every `if` / `else if` chain ends with an `else`.
+27. Every `switch` has a `default` label. Every clause ends with `break`
+    or `return`.
+28. Check every non-void return value, or explicitly ignore it with `(void)`.
+29. Validate pointer and length arguments at module boundaries.
+30. Make compound-expression evaluation order explicit with parentheses.
+31. Do not use expressions with side effects, including assignment in a
+    condition and `++` / `--` mixed with other reads of the same object.
+32. Lengths and offsets used in add or multiply are checked for overflow
+    before they size a buffer or index an array.
+33. Copies use an explicit destination capacity. A copy that would exceed
+    that capacity is rejected.
+
+## Clarity (should)
+
+34. Prefer functions of at most 60 lines and at most 6 parameters.
+35. Prefer at most two levels of pointer indirection.
+36. Prefer a function over a function-like macro when they are
+    interchangeable.
+37. Use static assertions for build-time limits that must hold.
+
+## Related rules
+
+- **Layout:** `architecture.mdc`
+- **Memory:** `static-memory.mdc`
+- **Validation:** `inbound-validation.mdc`
+- **Tooling:** `c-tooling.mdc`

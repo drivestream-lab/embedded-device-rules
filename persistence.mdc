@@ -1,0 +1,24 @@
+---
+description: Atomic persisted files with integrity headers; torn files are discarded.
+alwaysApply: true
+---
+
+# Persistence
+
+Every persisted file is written atomically and carries an integrity header.
+A power cut never leaves a partial file that can be loaded or replayed.
+
+## Hard rules
+
+1. Updates write a temporary file, sync, then rename over the old file
+   (or the flash equivalent: CRC plus commit word).
+2. Each file header carries type, version, length, and CRC32.
+3. At boot, a file that fails its check is deleted and counted. Leftover
+   temporary files are removed.
+4. Partial files are never replayed.
+
+## Related rules
+
+- **Store and forward:** `store-and-forward.mdc`
+- **Ports:** `port-interfaces.mdc`
+- **Lifecycle:** `process-lifecycle.mdc`

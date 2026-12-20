@@ -1,0 +1,25 @@
+---
+description: Build-time limits and device settings validated once at init.
+alwaysApply: true
+---
+
+# Settings
+
+Every limit and interval has one build-time setting with a default. Device
+settings are validated once at init.
+
+## Hard rules
+
+1. Do not hardcode table sizes, queue depths, or quotas in core sources.
+2. Init rejects missing required settings. It does not invent silent
+   defaults for required fields (**`fail-fast.mdc`**).
+3. The core does not parse a developer settings file. The OEM binding or
+   platform-services port supplies the validated struct.
+4. A later remote settings update, if the product selects that module,
+   keeps the previous settings when validation fails.
+
+## Related rules
+
+- **Memory:** `static-memory.mdc`
+- **Lifecycle:** `process-lifecycle.mdc`
+- **ADR:** `embedded-device-adr.mdc`

@@ -1,0 +1,29 @@
+---
+description: One OS port, one cloud profile, and one OEM binding per image.
+alwaysApply: true
+---
+
+# Build-time selection
+
+A shipping or test image links **exactly one** choice from each axis:
+
+- OS port
+- Cloud profile
+- OEM binding
+
+Optional modules that are not selected are not compiled and take no code or
+RAM.
+
+## Hard rules
+
+1. Never link two OS ports, two cloud profiles, or two OEM bindings into
+   one image.
+2. The build record names the selected triad.
+3. Core sources stay shared across selections.
+4. Unselected optional modules contribute no symbols and no static RAM.
+
+## Related rules
+
+- **Ports:** `port-interfaces.mdc`
+- **Profile:** `cloud-profile.mdc`
+- **ADR:** `embedded-device-adr.mdc`
