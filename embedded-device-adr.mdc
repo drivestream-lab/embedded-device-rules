@@ -19,11 +19,16 @@ when any of the following hold:
 | Optional module selection | Which build-time modules ship in an image |
 | Lock order | A new lock hierarchy across engines or ports |
 | File-scope mutable state | A core exception to caller-owned context |
-| Wider C deviation | A JPL / Zephyr subset rule the consumer cannot meet |
+| Rule exception | Any hard rule in this package the consumer cannot meet: a JPL / Zephyr C subset rule, test run isolation, or another. The ADR names the rule, the reason, the scope, and what still holds |
 
 ## Template
 
 Use the consumer ADR template (title, status, context, decision, consequences).
+
+A rule exception is narrow and visible. A check that a product suppresses
+cites the ADR id at the suppression, so the exception can be traced from
+the code. Choosing a value the rules leave open (a prefix, a default the
+foundation lets you override) is not an exception and needs no ADR.
 Do not put product schema catalogs into this rules package.
 
 ## Related rules

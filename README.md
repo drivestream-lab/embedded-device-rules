@@ -15,7 +15,7 @@ topics.
 | | |
 |---|---|
 | **License** | [MIT](LICENSE) |
-| **Version** | see [`VERSION`](VERSION) (currently **0.3.0**) · [CHANGELOG](CHANGELOG.md) |
+| **Version** | see [`VERSION`](VERSION) (currently **0.4.0**) · [CHANGELOG](CHANGELOG.md) |
 | **Mount path** | `.cursor/rules/` (git submodule) |
 | **Scaffold** | [`embedded-device-foundation`](https://github.com/drivestream-lab/embedded-device-foundation) |
 
@@ -66,9 +66,9 @@ embedded-device-rules/
 ```bash
 rm -rf .cursor/rules
 git submodule add https://github.com/drivestream-lab/embedded-device-rules.git .cursor/rules
-cd .cursor/rules && git checkout v0.3.0 && cd ../..
+cd .cursor/rules && git checkout v0.4.0 && cd ../..
 git add .gitmodules .cursor/rules
-git commit -m "Add embedded-device Cursor rules at .cursor/rules (v0.3.0)"
+git commit -m "Add embedded-device Cursor rules at .cursor/rules (v0.4.0)"
 ```
 
 ---

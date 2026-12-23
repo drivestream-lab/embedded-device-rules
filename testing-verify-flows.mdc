@@ -1,5 +1,5 @@
 ---
-description: Testing tiers — unit, verify, device; host ASan/UBSan; CI runs the day-one gate.
+description: Testing tiers — unit, verify, device; host ASan/UBSan; CI runs the day-one gate; test runs keep run-time state out of the checkout.
 alwaysApply: true
 ---
 
@@ -26,8 +26,53 @@ Tier model mirrors sibling packs' `testing-verify-flows.mdc`:
    timing or flash part.
 6. Do not invent environment activation commands — use repo Makefile /
    README.
+7. `make check` compiles every test, so a broken test fails in seconds,
+   not deep inside `make test`.
+8. A failing run leaves enough to diagnose it without running it again:
+   the test output and the run-time files it left.
+
+## Test run isolation
+
+Applies to the **unit** and **verify** tiers on the host, including
+emulated boards. The **device** tier on real hardware is out of scope.
+
+A test run never writes run-time state into the checkout.
+
+1. Each run gets its own **run folder**, created fresh in the system temp
+   folder (`$TMPDIR`, else `/tmp`), never inside the checkout or the build
+   folder.
+2. Run-time state lives in the run folder: the persisted store, fault and
+   replay flags, bus and message captures, outbound message logs, and
+   emulated flash images.
+3. Build products stay in the build folder: test binaries, sources a test
+   generates to compile, logs, and failure bundles.
+4. One environment variable, `<PREFIX>_RUN_DIR`, names the run folder.
+   `<PREFIX>` is the library's public symbol prefix in upper case. The store
+   folder defaults to a folder inside it.
+5. Host ports and the test harness build every run-time path from that
+   variable. Tests and host ports contain no literal run-time paths, and
+   `make check` rejects them.
+6. The runner removes the run folder when the run passes, and keeps it and
+   prints its path when the run fails.
+7. Unit tests run through the same runner, so no test falls back to a store
+   in the checkout. A host app's default store for manual runs is
+   git-ignored and never used by tests.
+8. Reruns that classify a failure (deterministic or intermittent) each get
+   a fresh run folder.
+
+**Why:** a checkout is often shared or watched (container file sharing,
+editor and agent file watchers, sync tools), and concurrent runs share it.
+Run-time files there have been seen to read back empty after an atomic
+rename, while the same tests in the system temp folder passed. When a
+persistence test is flaky, first check where its files live.
+
+A product that cannot meet a rule here records a **Rule exception** ADR
+(`embedded-device-adr.mdc`). Choosing the prefix, or overriding a default
+such as the temp folder or the rerun count, is not an exception.
 
 ## Related rules
 
 - **Tooling:** `c-tooling.mdc`
+- **Persistence:** `persistence.mdc`
+- **Exceptions:** `embedded-device-adr.mdc`
 - **SDD:** `spec-driven-development.mdc`

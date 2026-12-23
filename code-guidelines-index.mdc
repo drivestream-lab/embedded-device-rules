@@ -26,8 +26,8 @@ budgets belong in each consumer repo under **`docs/specification/`**.
 | File | Topic |
 |------|--------|
 | **`spec-driven-development.mdc`** | SDD truth hierarchy, as-built discipline, PR traceability |
-| **`testing-verify-flows.mdc`** | unit / verify / device tiers; host sanitizers; CI gate |
-| **`embedded-device-adr.mdc`** | ADR triggers, template |
+| **`testing-verify-flows.mdc`** | unit / verify / device tiers; host sanitizers; CI gate; test run isolation |
+| **`embedded-device-adr.mdc`** | ADR triggers, template, rule exceptions |
 
 ## Architecture and runtime
 
